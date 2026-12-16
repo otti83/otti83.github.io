@@ -1,8 +1,261 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<title>Kawaii Me</title>
-<meta name="robots" content="noindex">
-<link rel="canonical" href="https://otti83.github.io/kawaiime/">
-<meta http-equiv="refresh" content="0; url=/kawaiime/">
-<script>location.replace('/kawaiime/'+location.hash)</script>
-</head><body><p><a href="/kawaiime/">Kawaii Me</a></p></body></html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>otti83 — Apps &amp; Repositories</title>
+<meta name="description" content="Apps and open-source projects by otti83: Kawaii Me, iPSX2 / iPSX3 (iPSXX), StatusForecast, DosCalendar and airusb-hub.">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#fff6e9;--ink:#1e1b2e;--pink:#ff5fa2;--yellow:#ffd23f;--mint:#3fd7b0;--sky:#5ab8ff;--violet:#9b7bff;--peach:#ff9f6b;--card:#fff}
+  *{box-sizing:border-box}
+  html[data-lang="en"] .ja, html[data-lang="ja"] .en{display:none!important}
+  body{margin:0;font-family:"M PLUS Rounded 1c",system-ui,sans-serif;color:var(--ink);background:var(--bg);
+    background-image:radial-gradient(circle at 10% 10%,#ffd23f55 0 80px,transparent 81px),radial-gradient(circle at 90% 25%,#ff5fa255 0 110px,transparent 111px),radial-gradient(circle at 50% 95%,#3fd7b055 0 120px,transparent 121px);
+    min-height:100vh;line-height:1.7}
+  code{background:#f1eefc;padding:0 5px;border-radius:6px;font-size:.92em}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+  .langbar{position:fixed;top:14px;right:14px;z-index:10;display:flex;border:3px solid var(--ink);border-radius:999px;overflow:hidden;background:#fff;box-shadow:3px 3px 0 var(--ink)}
+  .langbar button{font:inherit;font-weight:900;font-size:14px;border:0;background:#fff;color:var(--ink);width:48px;padding:4px 0;cursor:pointer;text-align:center}
+  .langbar button+button{border-left:3px solid var(--ink)}
+  .langbar button[aria-pressed="true"]{background:var(--ink);color:var(--yellow)}
+  header{padding:64px 20px 24px;text-align:center}
+  .badge{display:inline-block;background:var(--ink);color:var(--yellow);padding:6px 14px;border-radius:999px;font-weight:700;font-size:14px;transform:rotate(-2deg)}
+  h1{font-size:clamp(28px,5vw,46px);font-weight:900;margin:16px 0 8px;line-height:1.3}
+  h1 em{font-style:normal;background:linear-gradient(transparent 60%,var(--yellow) 60%);padding:0 4px}
+  .lead{max-width:640px;margin:0 auto;font-size:16px}
+  .filters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:24px 0 8px}
+  .filters button{font:inherit;font-weight:700;border:3px solid var(--ink);background:#fff;color:var(--ink);padding:8px 16px;border-radius:14px;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .1s}
+  .filters button:hover{transform:translate(-2px,-2px)}
+  .filters button[aria-pressed="true"]{background:var(--pink);color:#fff}
+</style>
+<div class="langbar" role="group" aria-label="Language">
+  <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+  <button type="button" data-set-lang="ja" aria-pressed="false">JP</button>
+</div>
+<header>
+  <span class="badge"><span class="en">Apps &amp; GitHub repos</span><span class="ja">アプリ &amp; GitHub リポジトリ</span></span>
+  <h1><span class="en"><em>Stuff I'm building</em>, all in one place</span><span class="ja"><em>作ってるもの</em>、まとめました</span></h1>
+  <p class="lead"><span class="en">A photo editor, emulators, a weather app, a calendar and a USB sharing tool. Quite the mix.</span><span class="ja">写真編集アプリ、エミュレーター、天気アプリ、カレンダー、USB共有ツールと、ジャンルはバラバラです。</span></p>
+  <div class="filters" role="group" aria-label="Filter by platform">
+    <button type="button" aria-pressed="true" data-filter="all"><span class="en">All</span><span class="ja">すべて</span></button>
+    <button type="button" aria-pressed="false" data-filter="ios">iPhone / iPad</button>
+    <button type="button" aria-pressed="false" data-filter="mac">macOS</button>
+    <button type="button" aria-pressed="false" data-filter="other"><span class="en">Other</span><span class="ja">その他</span></button>
+  </div>
+</header>
+
+<style>
+  main{max-width:1000px;margin:0 auto;padding:16px 20px 60px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+  .card{background:var(--card);border:3px solid var(--ink);border-radius:22px;padding:24px;box-shadow:8px 8px 0 var(--ink);display:flex;flex-direction:column;gap:12px;position:relative}
+  .card.hide{display:none}
+  .c-kawaii{--accent:var(--peach)} .c-ps3{--accent:var(--pink)} .c-ps2{--accent:var(--sky)} .c-sf{--accent:var(--mint)} .c-cal{--accent:var(--yellow)} .c-usb{--accent:var(--violet)}
+  .sticker{position:absolute;top:-14px;right:18px;background:var(--accent);border:3px solid var(--ink);border-radius:12px;padding:2px 12px;font-weight:900;font-size:13px;transform:rotate(3deg)}
+  .emoji{font-size:40px;line-height:1}
+  h2{margin:4px 0 0;font-size:22px;font-weight:900;word-break:break-all}
+  .tag{font-size:13px;font-weight:700;opacity:.75;margin:0}
+  .summary{margin:0}
+  .merged{font-size:13px;font-weight:700;border:2px dashed var(--ink);border-radius:12px;padding:6px 12px;background:#fffbe6}
+  h3{font-size:14px;margin:6px 0 2px;font-weight:900;background:var(--accent);display:inline-block;padding:0 10px;border-radius:8px;align-self:flex-start}
+  ul{margin:0;padding-left:20px} li{margin:2px 0}
+  .req{font-size:14px;background:#f5f3ff;border-radius:12px;padding:10px 12px}
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .links a{font-weight:700;font-size:14px;color:var(--ink);text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:3px 12px;background:#fff;box-shadow:2px 2px 0 var(--ink)}
+  .links a.store{background:var(--ink);color:#fff}
+  .links a:hover{background:var(--accent);color:var(--ink)}
+</style>
+<main id="list">
+
+  <article class="card c-kawaii" data-platform="ios">
+    <span class="sticker"><span class="en">New</span><span class="ja">新作</span></span>
+    <div class="emoji">💄</div>
+    <h2>Kawaii Me</h2>
+    <p class="tag"><span class="en">Photo editor for iPhone / iPad: retouching &amp; virtual makeup</span><span class="ja">iPhone / iPad 向け写真編集アプリ（レタッチ＆バーチャルメイク）</span></p>
+    <p class="summary"><span class="en">A free photo editor for face, skin and body retouching, virtual makeup and everyday photo edits. Everything is processed on your device.</span><span class="ja">顔・肌・ボディのレタッチ、バーチャルメイク、普段使いの写真編集ができる無料アプリです。処理はすべて端末内で行います。</span></p>
+    <h3><span class="en">Features</span><span class="ja">主な機能</span></h3>
+    <ul>
+      <li><span class="en">Face reshaping: face shape, jawline and chin, fine-tune eyes, brows, nose and lips, even each side separately</span><span class="ja">顔の形状補正：輪郭・あご、目・眉・鼻・唇の微調整、左右別々の調整にも対応</span></li>
+      <li><span class="en">Skin retouching that keeps texture: tone, blemishes, pores, wrinkles, dark circles, teeth whitening</span><span class="ja">質感を残す肌補正：トーン調整、シミ・毛穴・しわ・クマの修正、歯のホワイトニング</span></li>
+      <li><span class="en">Body reshaping (waist, arms, shoulders, legs, height) with less background distortion</span><span class="ja">ボディ補正（ウエスト・腕・肩・脚・身長）、背景の歪みを抑える調整</span></li>
+      <li><span class="en">Virtual makeup: lipstick, blush, eyeshadow, eyeliner, lashes, brows and colored contacts</span><span class="ja">バーチャルメイク：リップ、チーク、アイシャドウ、アイライン、まつげ、眉、カラコン</span></li>
+      <li><span class="en">Filters and editing tools: presets, tone curves, HSL, perspective, object removal, subject cutout, background editing</span><span class="ja">フィルターと編集：プリセット、トーンカーブ、HSL、パース補正、不要物除去、被写体の切り抜き、背景編集</span></li>
+      <li><span class="en">In-app camera, before/after compare, projects, high-quality export</span><span class="ja">アプリ内カメラ、補正前後の比較、プロジェクト管理、高画質書き出し</span></li>
+    </ul>
+    <h3><span class="en">How to use</span><span class="ja">使い方</span></h3>
+    <ul>
+      <li><span class="en">Get it from the App Store, open or take a photo, then apply retouching, makeup or filters</span><span class="ja">App Store から入手し、写真を開くか撮影して、レタッチ・メイク・フィルターをかける</span></li>
+    </ul>
+    <div class="req"><span class="en"><b>Free:</b> no subscriptions, in-app purchases, watermarks or save limits, and no account. Ads are a small non-personalized banner on the Home and Tools screens only. Photos are never uploaded. iOS / iPadOS 18+.</span><span class="ja"><b>無料：</b>サブスク・アプリ内課金・透かし・保存制限なし、アカウント登録も不要。広告はホームとツール画面の小さなバナーだけで、パーソナライズなし。写真はアップロードされません。iOS / iPadOS 18 以降。</span></div>
+    <div class="links">
+      <a class="store" href="https://apps.apple.com/us/app/kawaii-me/id6840513187">App Store</a>
+      <a href="https://otti83.github.io/kawaiime/"><span class="en">Website</span><span class="ja">公式サイト</span></a>
+    </div>
+  </article>
+
+  <article class="card c-ps2" data-platform="ios">
+    <span class="sticker">iOS</span>
+    <div class="emoji">🕹️</div>
+    <h2>iPSX2</h2>
+    <p class="tag"><span class="en">PS2 emulator for iPhone / iPad</span><span class="ja">iPhone / iPad 向け PS2 エミュレーター</span></p>
+    <div class="merged"><span class="en">🔀 Now merged into <b>iPSXX</b> together with iPSX3 (listed on the App Store as iPSX2).</span><span class="ja">🔀 現在は iPSX3 とあわせて <b>iPSXX</b> に統合しました（App Store では iPSX2 の名前で配信中）。</span></div>
+    <p class="summary"><span class="en">Play the PS2 games you own on iPhone and iPad. Based on PCSX2, it's free, and games aren't included.</span><span class="ja">手持ちの PS2 ゲームを iPhone・iPad で遊べるエミュレーターです。PCSX2 がベースで、無料。ゲームは含まれていません。</span></p>
+    <h3><span class="en">Features</span><span class="ja">主な機能</span></h3>
+    <ul>
+      <li><span class="en">Original Boot ROM written from scratch (NA / EU / JP), so many games boot without a console BIOS</span><span class="ja">ゼロから作ったオリジナル Boot ROM（北米・欧州・日本版）を内蔵。多くのゲームは本体 BIOS なしで起動</span></li>
+      <li><span class="en">IV2 interpreter engines for EE, IOP, VU0 and VU1, with no JIT, to fit App Store rules</span><span class="ja">EE・IOP・VU0・VU1 を JIT なしで動かす IV2 インタープリターエンジン（App Store の規則に準拠）</span></li>
+      <li><span class="en">MFi, DualShock 4, DualSense and Xbox controllers with button mapping</span><span class="ja">MFi・DualShock 4・DualSense・Xbox コントローラー対応、ボタン割り当て可能</span></li>
+      <li><span class="en">Per-game settings, patches and cheats</span><span class="ja">ゲームごとの設定・パッチ・チート</span></li>
+      <li><span class="en">Bundled PS2 / PS3 test carts to check things before adding games</span><span class="ja">PS2・PS3 のテストカートを同梱し、ゲームを入れる前に動作確認できる</span></li>
+    </ul>
+    <h3><span class="en">How to use</span><span class="ja">使い方</span></h3>
+    <ul>
+      <li><span class="en">Install from the App Store, then add your games with the Files app</span><span class="ja">App Store からインストールし、ファイルアプリからゲームを追加</span></li>
+    </ul>
+    <div class="req"><span class="en"><b>Requirements:</b> iOS / iPadOS 18+. Some games and save states need a BIOS dumped from your own console. Speed depends on the device and game.</span><span class="ja"><b>必要環境：</b>iOS / iPadOS 18 以降。一部のゲームやセーブステートには自分の本体から吸い出した BIOS が必要です。速度は機種とゲームによって変わります。</span></div>
+    <div class="links">
+      <a class="store" href="https://apps.apple.com/us/app/ipsx2/id6805684708">App Store</a>
+      <a href="https://otti83.github.io/ipsx2/"><span class="en">Website</span><span class="ja">公式サイト</span></a>
+      <a href="https://github.com/otti83/iPSX2">GitHub</a>
+    </div>
+  </article>
+
+  <article class="card c-ps3" data-platform="ios">
+    <span class="sticker">iOS</span>
+    <div class="emoji">🎮</div>
+    <h2>iPSX3</h2>
+    <p class="tag"><span class="en">Unofficial PS3 emulator for iPhone / iPad</span><span class="ja">iPhone / iPad 向け PS3 エミュレーター（非公式）</span></p>
+    <div class="merged"><span class="en">🔀 Now merged into <b>iPSXX</b> together with iPSX2. Try it via the iPSX2 app on the App Store.</span><span class="ja">🔀 現在は iPSX2 とあわせて <b>iPSXX</b> に統合しました。App Store の iPSX2 アプリから使えます。</span></div>
+    <p class="summary"><span class="en">An unofficial PS3 emulator for iPhone and iPad, based on the PC emulator RPCS3. It runs as an interpreter rather than generating code at runtime.</span><span class="ja">PC向けエミュレーター RPCS3 をベースにした、iPhone・iPad 向けの非公式 PS3 エミュレーターです。実行時のコード生成は使わず、インタープリター方式で動かします。</span></p>
+    <h3><span class="en">Features</span><span class="ja">主な特徴</span></h3>
+    <ul>
+      <li><span class="en">Designed for iPhone and iPad</span><span class="ja">iPhone・iPad 向けに設計</span></li>
+      <li><span class="en">The emulator core also ships in the iPSX2 app on the App Store</span><span class="ja">エミュレーターのコアは App Store の iPSX2 アプリにも搭載</span></li>
+      <li><span class="en">An unofficial project, not affiliated with RPCS3</span><span class="ja">RPCS3 とは無関係の非公式プロジェクト</span></li>
+    </ul>
+    <h3><span class="en">How to use</span><span class="ja">使い方</span></h3>
+    <ul>
+      <li><span class="en">Clone the repo, copy the sample config and set your simulator UDID</span><span class="ja">リポジトリをクローンし、設定ファイルのサンプルをコピーして UDID を設定</span></li>
+      <li><span class="en">Run the setup script to prepare dependencies, then the build &amp; install script to put it on the simulator</span><span class="ja">セットアップスクリプトで依存関係を整え、ビルド・インストールスクリプトでシミュレーターに入れる</span></li>
+      <li><span class="en">Use the dedicated scripts for real devices</span><span class="ja">実機向けには専用スクリプトを使う</span></li>
+    </ul>
+    <div class="req"><span class="en"><b>You'll need:</b> a Mac with Xcode, CMake, Ninja and Homebrew. Device builds require a paid Apple Developer Program membership. PS3 firmware and games are not included; bring your own.</span><span class="ja"><b>必要なもの：</b>Xcode・CMake・Ninja・Homebrew が入った Mac。実機ビルドには有料の Apple Developer Program が必要。PS3 のファームウェアやゲームは同梱されていないので、自分で用意します。</span></div>
+    <div class="links">
+      <a class="store" href="https://apps.apple.com/us/app/ipsx2/id6805684708">App Store</a>
+      <a href="https://otti83.github.io/ipsx2/"><span class="en">Website</span><span class="ja">公式サイト</span></a>
+      <a href="https://github.com/otti83/iPSX3">GitHub</a>
+    </div>
+  </article>
+
+  <article class="card c-sf" data-platform="mac">
+    <span class="sticker">macOS</span>
+    <div class="emoji">🌤️</div>
+    <h2>StatusForecast</h2>
+    <p class="tag"><span class="en">Weather in your macOS menu bar (SwiftUI)</span><span class="ja">macOS メニューバーの天気アプリ（SwiftUI）</span></p>
+    <p class="summary"><span class="en">Check the current weather right from the menu bar, with hourly and weekly forecasts plus nearby weather and air quality.</span><span class="ja">メニューバーから今の天気を確認できるアプリです。時間別と週間の予報、周辺の天気と大気質を表示します。</span></p>
+    <h3><span class="en">Features</span><span class="ja">主な特徴</span></h3>
+    <ul>
+      <li><span class="en">Hourly and weekly forecasts</span><span class="ja">時間別・週間の予報に対応</span></li>
+      <li><span class="en">English and Japanese UI</span><span class="ja">日本語と英語の表示に対応</span></li>
+      <li><span class="en">Weather data from Open-Meteo, no API key needed</span><span class="ja">天気データは Open-Meteo から取得し、APIキーは不要</span></li>
+    </ul>
+    <h3><span class="en">How to use</span><span class="ja">使い方</span></h3>
+    <ul>
+      <li><span class="en">Download the DMG from Releases and drag StatusForecast.app into Applications</span><span class="ja">Releases ページから DMG をダウンロードし、StatusForecast.app を Applications にドラッグ</span></li>
+      <li><span class="en">Launch it and it appears in the menu bar</span><span class="ja">起動するとメニューバーに表示される</span></li>
+      <li><span class="en">To build from source: <code>bash scripts/build-app.sh release</code></span><span class="ja">ソースからビルドする場合は <code>bash scripts/build-app.sh release</code></span></li>
+    </ul>
+    <div class="req"><span class="en"><b>Requirements:</b> macOS 14+, Apple Silicon (arm64). The release isn't notarized, so if the first launch is blocked, open it from System Settings → Privacy &amp; Security.</span><span class="ja"><b>必要環境：</b>macOS 14 以降、Apple Silicon（arm64）Mac。配布版は Apple の公証を受けていないため、初回起動がブロックされたら「システム設定 → プライバシーとセキュリティ」から開きます。</span></div>
+    <div class="links"><a href="https://github.com/otti83/StatusForecast">GitHub</a></div>
+  </article>
+
+  <article class="card c-cal" data-platform="mac">
+    <span class="sticker">macOS</span>
+    <div class="emoji">📅</div>
+    <h2>DosCalendar</h2>
+    <p class="tag"><span class="en">A calendar in your macOS menu bar</span><span class="ja">macOS メニューバーのカレンダー</span></p>
+    <p class="summary"><span class="en">A simple calendar that lives in the menu bar, with a world clock and local holidays.</span><span class="ja">メニューバーに常駐するシンプルなカレンダーです。世界時計と地域の祝日も表示できます。</span></p>
+    <h3><span class="en">Features</span><span class="ja">主な機能</span></h3>
+    <ul>
+      <li><span class="en">Open the calendar from the menu bar</span><span class="ja">メニューバーからカレンダーを開ける</span></li>
+      <li><span class="en">World clock</span><span class="ja">世界時計の表示</span></li>
+      <li><span class="en">Local holidays</span><span class="ja">地域の祝日の表示</span></li>
+      <li><span class="en">Always opens on today, with today marked (v1.0.1)</span><span class="ja">開くたびに今日の日付で初期化され、「今日」に印が付く（v1.0.1）</span></li>
+    </ul>
+    <h3><span class="en">How to use</span><span class="ja">使い方</span></h3>
+    <ul>
+      <li><span class="en">With Xcode installed, run <code>bash release.sh</code> in the repo</span><span class="ja">Xcode を入れて、リポジトリ内で <code>bash release.sh</code> を実行</span></li>
+      <li><span class="en">Open the DMG in dist/ and drag DosCalendar.app into Applications</span><span class="ja">dist/ にできた DMG を開き、DosCalendar.app を Applications にドラッグ</span></li>
+    </ul>
+    <div class="req"><span class="en"><b>Requirements:</b> macOS 14+. Building needs Xcode.</span><span class="ja"><b>必要環境：</b>macOS 14 以降。ビルドには Xcode が必要です。</span></div>
+    <div class="links"><a href="https://github.com/otti83/DosCalendar">GitHub</a></div>
+  </article>
+
+  <article class="card c-usb" data-platform="other">
+    <span class="sticker"><span class="en">Experimental</span><span class="ja">実験的</span></span>
+    <div class="emoji">🔌</div>
+    <h2>airusb-hub</h2>
+    <p class="tag"><span class="en">Use a USB device on another computer as if it were plugged into yours</span><span class="ja">別のPCのUSB機器を、手元のPCに繋いだように使うツール</span></p>
+    <p class="summary"><span class="en">It forwards the USB device itself, not its files. A USB stick shows up as a normal volume on the receiving side.</span><span class="ja">ファイル共有ではなく、USB デバイスそのものを転送します。USB メモリなら、受け取った側では普通のボリュームとして見えます。</span></p>
+    <h3><span class="en">Features</span><span class="ja">主な特徴</span></h3>
+    <ul>
+      <li><span class="en">Peer-to-peer on your LAN; no cloud, accounts or servers</span><span class="ja">LAN 内の P2P 通信で動作し、クラウドやサーバーは不要</span></li>
+      <li><span class="en">Encrypted sessions with mutual authentication (Noise protocol)</span><span class="ja">セッションは暗号化され、双方が相互認証（Noise プロトコル）</span></li>
+      <li><span class="en">Pair by comparing a 6-digit code on both machines; unknown peers are rejected by default</span><span class="ja">接続時に両端末で6桁の番号を見比べて承認。未承認の相手は既定で拒否</span></li>
+    </ul>
+    <h3><span class="en">Status</span><span class="ja">対応状況</span></h3>
+    <ul>
+      <li><span class="en">Sharing from Mac: verified with a real USB stick</span><span class="ja">Mac からの共有：実機の USB メモリで動作確認済み</span></li>
+      <li><span class="en">Receiving on Linux: works</span><span class="ja">Linux での受信：動作する</span></li>
+      <li><span class="en">Receiving on macOS: blocked pending an Apple entitlement</span><span class="ja">macOS での受信：Apple の権限申請中のためブロック中</span></li>
+      <li><span class="en">Windows receive driver: written, not yet loaded</span><span class="ja">Windows の受信ドライバ：作成済みだが未読み込み</span></li>
+    </ul>
+    <h3><span class="en">How to use</span><span class="ja">使い方</span></h3>
+    <ul>
+      <li><span class="en">Build with CMake in the airusb directory (no prebuilt binaries)</span><span class="ja">airusb ディレクトリで CMake を使ってビルド（配布バイナリはなし）</span></li>
+      <li><span class="en">Start <code>airusb-hubd</code>, press "Connect" in the browser UI and compare the codes</span><span class="ja"><code>airusb-hubd</code> を起動し、ブラウザの画面で「Connect」を押して番号を照合</span></li>
+    </ul>
+    <div class="req"><span class="en"><b>Requirements:</b> C++20 and CMake. Receiving on Linux needs vhci-hcd from the stock kernel. The broker runs as root. Test with a USB stick you don't mind losing data on.</span><span class="ja"><b>必要環境：</b>C++20 と CMake。Linux で受信するには標準カーネルの vhci-hcd。ブローカーは root 権限で動きます。テストには消えても困らない USB メモリを使うのが推奨です。</span></div>
+    <div class="links"><a href="https://github.com/otti83/airusb-hub">GitHub</a></div>
+  </article>
+
+</main>
+
+<style>
+  footer{text-align:center;padding:0 20px 40px;font-size:14px}
+  footer .ai{display:inline-block;background:var(--mint);border:3px solid var(--ink);border-radius:999px;padding:4px 14px;font-weight:700;box-shadow:3px 3px 0 var(--ink)}
+</style>
+<footer>
+  <span class="ai"><span class="en">✨ Page made with Claude</span><span class="ja">✨ Claude が作成したページです</span></span>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var titles={en:"otti83 — Apps & Repositories",ja:"otti83の公開リポジトリ紹介"};
+  var langBtns=document.querySelectorAll('[data-set-lang]');
+  function setLang(l){
+    root.setAttribute('data-lang',l); root.lang=l; document.title=titles[l];
+    langBtns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-set-lang')===l?'true':'false')});
+    try{localStorage.setItem('lang',l)}catch(e){}
+  }
+  langBtns.forEach(function(b){b.addEventListener('click',function(){setLang(b.getAttribute('data-set-lang'))})});
+  var saved=null; try{saved=localStorage.getItem('lang')}catch(e){}
+  setLang(saved==='ja'?'ja':'en');
+
+  var buttons=document.querySelectorAll('.filters button');
+  var cards=document.querySelectorAll('.card');
+  buttons.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var f=btn.getAttribute('data-filter');
+      buttons.forEach(function(b){b.setAttribute('aria-pressed',b===btn?'true':'false')});
+      cards.forEach(function(c){c.classList.toggle('hide',!(f==='all'||c.getAttribute('data-platform')===f))});
+    });
+  });
+})();
+</script>
+</body>
+</html>
