@@ -27,7 +27,7 @@
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="/ipsx2/"><img src="/ipsx2/assets/icon-180.png" width="34" height="34" alt="">iPSXX</a>
-    <nav class="links"><a href="#games">Games</a><a href="#two-screens">Two screens</a><a href="#skins">Skins</a><a href="#states">Save states</a><a href="#engine">Engine</a><a href="#faq">FAQ</a></nav>
+    <nav class="links"><a href="#games">Games</a><a href="#speed">Speed</a><a href="#two-screens">Two screens</a><a href="#skins">Skins</a><a href="#states">Save states</a><a href="#engine">Engine</a><a href="#faq">FAQ</a></nav>
     <a class="get" href="https://apps.apple.com/app/ipsx2/id6805684708" rel="noopener">Get it free</a>
   </div>
 </header>
@@ -68,7 +68,7 @@
   <div class="wrap">
     <div class="center reveal">
       <span class="kicker">Real games</span>
-      <h2>Big games. <span class="grad">Full speed.</span></h2>
+      <h2>Big games. <span class="grad">On your iPhone.</span></h2>
       <p class="lead center">Final Fantasy X, Another Century's Episode 3 and Grand Theft Auto: Vice City, running on the iPSX2 engine. The built-in performance overlay shows frame rate and speed while you play.</p>
     </div>
     <div class="flow">
@@ -77,6 +77,45 @@
       <figure class="reveal d2"><div class="device phone land"><img src="/ipsx2/assets/shots/l-gtavc.jpg" width="1600" height="736" alt="Grand Theft Auto: Vice City running in iPSXX on iPhone, 30 fps at 100% speed" loading="lazy"></div><figcaption>Grand Theft Auto: Vice City<small>30 fps · 100% speed</small></figcaption></figure>
     </div>
     <p class="footnote center">Screenshots captured in the iOS Simulator on a Mac. Speed on iPhone and iPad depends on the device and the game. Games are not included.</p>
+  </div>
+</section>
+
+<section id="speed" class="section">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="kicker">On real devices</span>
+      <h2>How <span class="grad">fast</span> is it?</h2>
+      <p class="lead center">Screen recordings from an iPhone Air. Some games can run at full speed, at least some of the time 😅 Heavier games, such as Shadow of the Colossus, are still well below it 🐢</p>
+    </div>
+    <div class="speed-grid">
+      <figure class="air reveal">
+        <video data-src="/ipsx2/assets/video/iphone-air.mp4" poster="/ipsx2/assets/video/iphone-air.jpg" width="404" height="720" muted loop playsinline preload="none" aria-label="Screen recordings of Another Century's Episode 3, Final Fantasy X, Grand Theft Auto: Vice City and Shadow of the Colossus on iPhone Air"></video>
+        <figcaption>Recorded on iPhone Air<small>The overlay shows frame rate and speed. 100% is full PS2 speed.</small></figcaption>
+      </figure>
+      <div class="viz reveal d1" id="iv2-chart">
+        <h3>IV2, the improved interpreter</h3>
+        <p class="viz-sub">iPhone 13 mini · the same scene with each engine</p>
+        <div class="hero-fig"><b>≈3×</b><span>faster than the standard interpreter, in these scenes</span></div>
+        <ul class="viz-legend" aria-hidden="true">
+          <li><i class="k k1"></i>Standard interpreter</li>
+          <li><i class="k k2"></i>IV2</li>
+        </ul>
+        <div class="viz-plot" role="img" aria-label="Speed with the standard interpreter and with IV2 on iPhone 13 mini. Another Century's Episode 3: 29% and 100%. Final Fantasy X: 31% and 100%. Grand Theft Auto: Vice City: 25% and 86%. Shadow of the Colossus: 14% and 41%.">
+          <div class="viz-axis" aria-hidden="true"><span style="--t:0">0%</span><span style="--t:25">25%</span><span style="--t:50">50%</span><span style="--t:75">75%</span><span style="--t:100">100%</span></div>
+          <div class="viz-rows"></div>
+          <div class="viz-ref" aria-hidden="true"><span>Full speed</span></div>
+        </div>
+        <div class="viz-tip" role="status" hidden></div>
+        <details class="viz-table">
+          <summary>Show as a table</summary>
+          <table>
+            <thead><tr><th scope="col">Game</th><th scope="col">Standard interpreter</th><th scope="col">IV2</th><th scope="col">Gain</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </details>
+        <p class="footnote">Speed is the emulated speed relative to a PS2 (100% = full speed), read from the performance overlay in one scene per game. Results vary by game, scene and device: full speed is the goal, not a promise 🙂 Games are not included.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -259,6 +298,57 @@
   </div>
 </footer>
 
+<script>
+(function(){
+  // iPhone 13 mini, one scene per game with the same save state for both engines; fps read from the performance overlay.
+  // Speed = fps / the game's full-speed frame rate (60 for ACE3 and Shadow of the Colossus, 30 for FF10 and GTA VC).
+  var D=[
+    {g:"Another Century's Episode 3",full:60,a:17.43,b:59.99},
+    {g:"Final Fantasy X",full:30,a:9.23,b:29.96},
+    {g:"Grand Theft Auto: Vice City",full:30,a:7.54,b:25.74},
+    {g:"Shadow of the Colossus",full:60,a:8.42,b:24.30}
+  ];
+  var root=document.getElementById('iv2-chart');if(!root)return;
+  var rows=root.querySelector('.viz-rows'),tb=root.querySelector('tbody'),tip=root.querySelector('.viz-tip');
+  function pct(f,full){return Math.min(100,Math.round(f/full*100))}
+  function fps(f){return f.toFixed(1)+' fps'}
+  D.forEach(function(d){
+    var pa=pct(d.a,d.full),pb=pct(d.b,d.full),x=(d.b/d.a).toFixed(1)+'×';
+    var r=document.createElement('div');r.className='viz-row';
+    r.innerHTML='<div class="name"></div><div class="bars">'+
+      '<div class="bar b1" tabindex="0" style="--v:'+pa+'"><em>'+pa+'%</em></div>'+
+      '<div class="bar b2" tabindex="0" style="--v:'+pb+'"><em>'+pb+'%</em></div></div>';
+    r.querySelector('.name').textContent=d.g;rows.appendChild(r);
+    var bars=r.querySelectorAll('.bar');
+    bars[0].dataset.tip='<b></b>Standard interpreter: '+pa+'%<br><span>'+fps(d.a)+' of '+d.full+'</span>';
+    bars[1].dataset.tip='<b></b>IV2: '+pb+'%<br><span>'+fps(d.b)+' of '+d.full+' · '+x+' the standard interpreter</span>';
+    bars[0].setAttribute('aria-label',d.g+', standard interpreter, '+pa+'% speed');
+    bars[1].setAttribute('aria-label',d.g+', IV2, '+pb+'% speed, '+x+' faster');
+    bars.forEach(function(b){b.dataset.g=d.g});
+    var tr=document.createElement('tr');
+    tr.innerHTML='<th scope="row"></th><td>'+pa+'% ('+fps(d.a)+')</td><td>'+pb+'% ('+fps(d.b)+')</td><td>'+x+'</td>';
+    tr.firstChild.textContent=d.g;tb.appendChild(tr);
+  });
+  var air=document.querySelector('#speed video[data-src]');
+  if(air){
+    var still=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    var load=function(){if(!air.src){air.src=air.dataset.src}};
+    if(still||!('IntersectionObserver' in window)){air.controls=true;air.preload='metadata';load()}
+    else new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load();var p=air.play();if(p&&p.catch)p.catch(function(){air.controls=true})}else air.pause()})},{threshold:.35}).observe(air);
+  }
+  function show(b){
+    tip.innerHTML=b.dataset.tip;tip.querySelector('b').textContent=b.dataset.g;tip.hidden=false;
+    var rb=root.getBoundingClientRect(),bb=b.getBoundingClientRect();
+    var x=Math.min(bb.right-rb.left+12,rb.width-tip.offsetWidth-8);
+    tip.style.left=Math.max(8,x)+'px';tip.style.top=(bb.top-rb.top+bb.height/2-tip.offsetHeight/2)+'px';
+  }
+  function hide(){tip.hidden=true}
+  rows.addEventListener('pointerover',function(e){var b=e.target.closest('.bar');if(b)show(b)});
+  rows.addEventListener('pointerout',function(e){if(e.target.closest('.bar'))hide()});
+  rows.addEventListener('focusin',function(e){var b=e.target.closest('.bar');if(b)show(b)});
+  rows.addEventListener('focusout',hide);
+})();
+</script>
 <script>
 (function(){
   var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -40px 0px'}):null;
